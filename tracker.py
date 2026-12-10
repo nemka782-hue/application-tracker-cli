@@ -81,6 +81,26 @@ def update_status(applications):
     print("Status updated.")
 
 
+def delete_application(applications):
+    list_applications(applications)
+    if len(applications) == 0:
+        return
+
+    try:
+        index = int(input("Enter application number to delete: ")) - 1
+    except ValueError:
+        print("Please enter a valid number.")
+        return
+
+    if index < 0 or index >= len(applications):
+        print("Number out of range.")
+        return
+
+    removed = applications.pop(index)
+    save_data(applications)
+    print(f"Deleted application for {removed['company']}.")
+
+
 def main():
     applications = load_data()
 
@@ -88,7 +108,8 @@ def main():
         print("\n1. Add application")
         print("2. View all applications")
         print("3. Update status")
-        print("4. Exit")
+        print("4. Delete application")
+        print("5. Exit")
 
         choice = input("Choose an option: ").strip()
 
@@ -99,6 +120,8 @@ def main():
         elif choice == "3":
             update_status(applications)
         elif choice == "4":
+            delete_application(applications)
+        elif choice == "5":
             break
         else:
             print("Invalid option.")
