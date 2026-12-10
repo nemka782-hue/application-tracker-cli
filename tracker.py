@@ -2,6 +2,7 @@ import json
 import os
 
 DATA_FILE = "applications.json"
+STATUSES = ["Applied", "Interview", "Rejected", "Offer"]
 
 
 def load_data():
@@ -46,13 +47,48 @@ def list_applications(applications):
         print(f"{i}. {app['company']} - {app['position']} ({app['date']}) [{app['status']}]")
 
 
+def update_status(applications):
+    list_applications(applications)
+    if len(applications) == 0:
+        return
+
+    try:
+        index = int(input("Enter application number to update: ")) - 1
+    except ValueError:
+        print("Please enter a valid number.")
+        return
+
+    if index < 0 or index >= len(applications):
+        print("Number out of range.")
+        return
+
+    print("Choose new status:")
+    for i, status in enumerate(STATUSES, start=1):
+        print(f"{i}. {status}")
+
+    try:
+        status_idx = int(input("Status number: ")) - 1
+    except ValueError:
+        print("Invalid status number.")
+        return
+
+    if status_idx < 0 or status_idx >= len(STATUSES):
+        print("Status out of range.")
+        return
+
+    applications[index]["status"] = STATUSES[status_idx]
+    save_data(applications)
+    print("Status updated.")
+
+
 def main():
     applications = load_data()
 
     while True:
         print("\n1. Add application")
         print("2. View all applications")
-        print("3. Exit")
+        print("3. Update status")
+        print("4. Exit")
 
         choice = input("Choose an option: ").strip()
 
@@ -61,6 +97,8 @@ def main():
         elif choice == "2":
             list_applications(applications)
         elif choice == "3":
+            update_status(applications)
+        elif choice == "4":
             break
         else:
             print("Invalid option.")
