@@ -101,6 +101,18 @@ def delete_application(applications):
     print(f"Deleted application for {removed['company']}.")
 
 
+def show_stats(applications):
+    print("\n--- Statistics ---")
+    print("Total applications:", len(applications))
+
+    for status in STATUSES:
+        count = 0
+        for app in applications:
+            if app["status"] == status:
+                count += 1
+        print(f"{status}: {count}")
+
+
 def main():
     applications = load_data()
 
@@ -109,7 +121,8 @@ def main():
         print("2. View all applications")
         print("3. Update status")
         print("4. Delete application")
-        print("5. Exit")
+        print("5. Show statistics")
+        print("6. Exit")
 
         choice = input("Choose an option: ").strip()
 
@@ -122,6 +135,8 @@ def main():
         elif choice == "4":
             delete_application(applications)
         elif choice == "5":
+            show_stats(applications)
+        elif choice == "6":
             break
         else:
             print("Invalid option.")
